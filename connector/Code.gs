@@ -27,7 +27,8 @@ function doPost(e) {
     const req = JSON.parse(e.postData.contents);
     const key = PropertiesService.getScriptProperties().getProperty('KEY');
     if (!key || req.key !== key) return json_({ ok: false, error: 'Wrong key — check the key in the app settings' });
-    const fns = { list: list_, add: add_, addMany: addMany_, update: update_, remove: remove_, exportTab: exportTab_ };
+    const fns = { list: state_, add: add_, addMany: addMany_, update: update_, remove: remove_, exportTab: exportTab_,
+                  setCats: setCats_, renameCat: renameCat_ };
     const fn = fns[req.fn];
     if (!fn) return json_({ ok: false, error: 'Unknown action' });
     return json_({ ok: true, data: fn.apply(null, req.args || []) });
@@ -100,10 +101,37 @@ function locked_(fn) {
   const l = LockService.getScriptLock();
   l.waitLock(20000);
   try { fn(); SpreadsheetApp.flush(); } finally { l.releaseLock(); }
-  return list_();
+  return state_();
 }
 
 /* ---------- actions ---------- */
+/** Everything the app needs: the spends plus your category list. */
+function state_() {
+  let cats = null;
+  try { cats = JSON.parse(PropertiesService.getScriptProperties().getProperty('CATS') || 'null'); } catch (e) {}
+  return { items: list_(), cats: cats };
+}
+
+/** Saves your category list (name, colour, order). */
+function setCats_(cats) {
+  const clean = (cats || []).filter(c => c && c.n).slice(0, 100)
+    .map(c => ({ n: String(c.n).slice(0, 40), c: /^#[0-9a-f]{6}$/i.test(c.c) ? c.c : '#7d8590' }));
+  return locked_(() => PropertiesService.getScriptProperties().setProperty('CATS', JSON.stringify(clean)));
+}
+
+/** Renames a category in every past spend. */
+function renameCat_(from, to) {
+  from = String(from); to = String(to).slice(0, 40);
+  return locked_(() => {
+    const s = sh_(), n = s.getLastRow();
+    if (n < 2 || !to) return;
+    const r = s.getRange(2, 3, n - 1, 1), v = r.getValues();
+    let hit = false;
+    v.forEach(x => { if (String(x[0]) === from) { x[0] = to; hit = true; } });
+    if (hit) r.setValues(v);
+  });
+}
+
 function list_() {
   const s = sh_(), tz = tz_(), n = s.getLastRow();
   if (n < 2) return [];

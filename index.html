@@ -93,8 +93,35 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 .hbtn{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.hbtn button{min-height:36px;padding:0 12px;font-size:13px}
 #dPrev,#dToday{white-space:nowrap;padding:0 12px;flex:1}
 #install{background:var(--acc);color:#fff;border-color:var(--acc)}
-.setcard{margin-top:18px;border:2px solid var(--acc)}.setcard label{margin-top:4px}.warnt{color:var(--red)}
+.warnt{color:var(--red)}
 body{padding-top:env(safe-area-inset-top)}
+.kpis{margin-top:14px}
+.lblrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+button.link{border:0;background:none;color:var(--acc);min-height:36px;padding:0 4px;font-size:14px}
+#gear{display:inline-flex;align-items:center;gap:6px}
+body.lock{overflow:hidden}
+.screen{position:fixed;inset:0;z-index:5;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.screen[hidden]{display:none}
+.shead{position:sticky;top:0;z-index:2;background:var(--bg)}
+.sbar{display:flex;align-items:center;gap:6px;padding:8px clamp(8px,3vw,32px);padding-top:calc(8px + env(safe-area-inset-top));background:var(--ink);color:var(--bg)}
+.sbar h2{margin:0;font-size:22px}
+.sbar button{background:transparent;color:inherit;border:0;min-width:44px;padding:0;display:grid;place-items:center}
+.stabs{display:flex;gap:6px;padding:8px clamp(16px,3vw,32px);border-bottom:1px solid var(--line)}
+.stabs button{flex:none;min-height:38px;font-size:14px;border-radius:999px}
+.sbody{max-width:760px;padding-bottom:90px}
+.sbody section{margin:22px 0 30px}
+.top0{margin-top:0}
+.crow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.crow input[type=color],.addcat input[type=color]{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+.cname input{height:42px}
+.cname small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.cbtn{display:flex;gap:4px}.cbtn button{min-width:44px;padding:0 10px;font-size:14px}
+.addcat{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:14px}
+.orph{min-height:38px;border-style:dashed;font-size:14px;border-radius:999px}
+.cbtn button{min-width:40px;padding:0}.cbtn .rm{color:var(--red)}
+.sbody .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.sbody .actions button[hidden]{display:none}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:9;max-width:calc(100vw - 32px);font-size:15px}
 #toast button{min-height:36px;background:transparent;color:var(--bg);border-color:var(--bg)}
 .file{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -109,35 +136,26 @@ body{padding-top:env(safe-area-inset-top)}
     <div>
       <h1>Spend log</h1>
       <div id="sync">Loading…</div>
-      <div class="hbtn"><button type="button" id="install" hidden>Install app</button><button type="button" id="gear">Settings</button></div>
     </div>
-    <div class="kpis">
-      <div class="kpi"><b id="kToday">₹0</b><span>Today</span></div>
-      <div class="kpi"><b id="kWeek">₹0</b><span>This week</span></div>
-      <div class="kpi"><b id="kMonth">₹0</b><span id="kMonthL">This month</span></div>
+    <div class="hbtn">
+      <button type="button" id="install" hidden>Install app</button>
+      <button type="button" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg><span>Settings</span></button>
     </div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="kToday">₹0</b><span>Today</span></div>
+    <div class="kpi"><b id="kWeek">₹0</b><span>This week</span></div>
+    <div class="kpi"><b id="kMonth">₹0</b><span id="kMonthL">This month</span></div>
   </div>
   <div class="rail" id="rail" aria-hidden="true"></div>
 </header>
-
-<div class="wrap" id="settings" hidden>
-  <form class="card setcard" id="sForm" autocomplete="off">
-    <h2>Connect your Google Sheet</h2>
-    <p class="note" style="margin:0 0 12px">Paste the two things from the Apps Script setup (see the README). They stay on this phone only.</p>
-    <label for="sUrl">Connector link (ends in /exec)</label><input type="text" id="sUrl" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec" spellcheck="false">
-    <label for="sKey" style="margin-top:12px">Key</label><input type="text" id="sKey" spellcheck="false" placeholder="64 letters and numbers">
-    <p class="note warnt" id="sMsg" role="status"></p>
-    <div class="actions"><button class="pri" type="submit">Connect</button><button type="button" id="sClose">Close</button><button type="button" id="sOff">Disconnect</button></div>
-    <p class="note">Until you connect, spends are kept on this phone and sent to the sheet later.</p>
-  </form>
-</div>
 
 <main class="wrap">
   <section>
     <h2>Log a spend</h2>
     <form class="card" id="form" autocomplete="off">
       <div id="editing"></div>
-      <label>Category</label>
+      <div class="lblrow"><label>Category</label><button type="button" class="link" id="editCats">Edit categories</button></div>
       <fieldset class="chips" id="chips"></fieldset>
       <div class="row">
         <div><label for="fDesc">What for</label><input type="text" id="fDesc" list="sugg" placeholder="Dinner" required></div>
@@ -149,7 +167,7 @@ body{padding-top:env(safe-area-inset-top)}
         <div><label>&nbsp;</label><div style="display:flex;gap:6px"><button type="button" id="dPrev">−1 day</button><button type="button" id="dToday">Today</button></div></div>
       </div>
       <div class="actions">
-        <button class="pri" id="fSave" type="submit" disabled>Log it</button>
+        <button class="pri" id="fSave" type="submit">Log it</button>
         <button type="button" id="fCancel" hidden>Cancel edit</button>
       </div>
     </form>
@@ -166,57 +184,101 @@ body{padding-top:env(safe-area-inset-top)}
     <div class="total"><span id="tLabel">Total</span><b id="tSum">₹0</b></div>
     <div class="listhead">
       <div><label for="q">Search entries in this range</label><input type="search" id="q" placeholder="e.g. petrol"></div>
-      <div style="flex:0 0 auto"><label for="qCat">Category</label><select id="qCat"><option value="">All</option></select></div>
+      <div style="flex:0 0 auto"><label for="qCat">Category</label><select id="qCat"></select></div>
     </div>
     <div id="list"></div>
   </section>
 </main>
 
-<div class="wrap tools">
-  <section>
-    <h2>Export</h2>
-    <p class="note" style="margin-top:0">Exports the date range picked above: <b id="xRange"></b> · <span id="xCount">0 entries</span>. Every spend is also always in the <b>App Log</b> tab of your sheet.</p>
-    <div class="opt" role="radiogroup" aria-label="Layout">
-      <label><input type="radio" name="lay" value="long" checked> One row per spend (Sl. No, Day, Category, Description, Amount)</label>
-      <label><input type="radio" name="lay" value="wide"> One column per category</label>
-    </div>
-    <div class="opt">
-      <label for="xStart">Start Sl. No at <input type="number" id="xStart" value="1" min="1"></label>
-      <label><input type="checkbox" id="xHead"> Include header row when copying</label>
-    </div>
-    <div class="actions">
-      <button class="pri" id="xCopy">Copy rows</button>
-      <button id="xDl">Download .xlsx</button>
-      <button id="xShare">Share .xlsx</button>
-      <button id="xTab">Make export tab</button>
-    </div>
-    <textarea id="copyBox" readonly aria-label="Rows to copy"></textarea>
-    <p class="note" id="xNote">Copy, then paste into the first empty cell of your main sheet. “Share .xlsx” sends the file to WhatsApp, Gmail or Drive. “Make export tab” puts the range in a new tab of your Google Sheet.</p>
-  </section>
+<div id="settings" class="screen" hidden role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="shead">
+  <div class="sbar">
+    <button type="button" id="back" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="sTitle">Settings</h2>
+  </div>
+  <nav class="stabs scroll" id="stabs">
+    <button type="button" data-go="s-cats">Categories</button>
+    <button type="button" data-go="s-export">Export</button>
+    <button type="button" data-go="s-import">Import</button>
+    <button type="button" data-go="s-sheet">Google Sheet</button>
+  </nav>
+  </div>
+  <div class="wrap sbody">
 
-  <section>
-    <h2>Import old data</h2>
-    <p class="note" style="margin-top:0">Choose an .xlsx or .csv. Works with a <b>Day / Category / Description / Amount</b> layout or with one column per category. Day-first dates (15-12-2026) are assumed.</p>
-    <div class="file" style="margin-top:12px"><input type="file" id="iFile" accept=".xlsx,.xls,.csv"></div>
-    <div id="prev">
-      <div class="opt">
-        <label for="iSheet">Sheet <select id="iSheet" style="height:38px;width:auto"></select></label>
-        <label><input type="checkbox" id="iDup" checked> Skip rows already logged</label>
+    <section id="s-cats">
+      <h2>Categories</h2>
+      <p class="note top0">Rename, recolour, reorder or remove. Removing a category hides it from logging; past spends keep their category.</p>
+      <div id="catList"></div>
+      <form class="addcat" id="addCat" autocomplete="off">
+        <input type="color" id="newColor" aria-label="Colour for the new category">
+        <input type="text" id="newName" placeholder="New category, e.g. Health" maxlength="40" aria-label="New category name">
+        <button class="pri" type="submit">Add</button>
+      </form>
+      <div id="orphans"></div>
+      <p class="note warnt" id="legacyNote" hidden>Your Google Sheet connector is the older version. Categories are kept on this phone only, and renames are applied to past spends one by one. Update connector/Code.gs (README, part A) to sync categories through your sheet.</p>
+    </section>
+
+    <section id="s-export">
+      <h2>Export</h2>
+      <div class="ranges" id="xRanges"></div>
+      <div class="dates">
+        <div><label for="xFrom">From</label><input type="date" id="xFrom"></div>
+        <div><label for="xTo">To</label><input type="date" id="xTo"></div>
       </div>
-      <p class="note" id="iStat"></p>
-      <div class="scroll" id="iTable"></div>
-      <div class="actions"><button class="pri" id="iGo">Import</button><button id="iCancel">Cancel</button></div>
-    </div>
-  </section>
+      <p class="note"><span id="xCount">0 entries</span></p>
+      <div class="opt" role="radiogroup" aria-label="Layout">
+        <label><input type="radio" name="lay" value="long" checked> One row per spend (Sl. No, Day, Category, Description, Amount)</label>
+        <label><input type="radio" name="lay" value="wide"> One column per category</label>
+      </div>
+      <div class="opt">
+        <label for="xStart">Start Sl. No at <input type="number" id="xStart" value="1" min="1"></label>
+        <label><input type="checkbox" id="xHead"> Include header row when copying</label>
+      </div>
+      <div class="actions">
+        <button class="pri" id="xCopy">Copy rows</button>
+        <button id="xShare">Share .xlsx</button>
+        <button id="xDl">Download .xlsx</button>
+        <button id="xTab">Make export tab</button>
+      </div>
+      <textarea id="copyBox" readonly aria-label="Rows to copy"></textarea>
+      <p class="note" id="xNote">Copy rows, then paste into the first empty cell of your main sheet. Share sends the .xlsx to WhatsApp, Gmail or Drive. Make export tab adds the range as a new tab in your Google Sheet.</p>
+    </section>
+
+    <section id="s-import">
+      <h2>Import old data</h2>
+      <p class="note top0">Choose an .xlsx or .csv. Works with a <b>Day / Category / Description / Amount</b> layout or with one column per category. Day-first dates (15-12-2026) are assumed.</p>
+      <div class="file"><input type="file" id="iFile" accept=".xlsx,.xls,.csv"></div>
+      <div id="prev">
+        <div class="opt">
+          <label for="iSheet">Sheet <select id="iSheet" style="height:38px;width:auto"></select></label>
+          <label><input type="checkbox" id="iDup" checked> Skip rows already logged</label>
+        </div>
+        <p class="note" id="iStat"></p>
+        <div class="scroll" id="iTable"></div>
+        <div class="actions"><button class="pri" id="iGo">Import</button><button id="iCancel">Cancel</button></div>
+      </div>
+    </section>
+
+    <section id="s-sheet">
+      <h2>Google Sheet</h2>
+      <form id="sForm" autocomplete="off">
+        <p class="note top0">The connector link and key from the Apps Script setup (README, part A). They stay on this phone only.</p>
+        <label for="sUrl">Connector link (ends in /exec)</label><input type="text" id="sUrl" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec" spellcheck="false">
+        <label for="sKey" style="margin-top:12px">Key</label><input type="text" id="sKey" spellcheck="false" placeholder="64 letters and numbers">
+        <p class="note warnt" id="sMsg" role="status"></p>
+        <div class="actions"><button class="pri" type="submit">Connect</button><button type="button" id="sOff">Disconnect</button></div>
+        <p class="note">Until you connect, spends are kept on this phone and sent to the sheet later.</p>
+      </form>
+    </section>
+  </div>
 </div>
 
 <div id="toast" role="status"><span id="tMsg"></span><button id="tUndo" hidden>Undo</button></div>
 
 <script>
 {
-const CATS=[["Essential","#0a5cff"],["Car","#e6261f"],["Mis","#7d8590"],["Luxury","#c2187a"],["Future","#00a05a"],["Learning","#d99a00"],["Office Trip","#6b4eff"],["Reimbursement","#0098a8"],["SIP","#2e7d32"],["Startup","#ff6a00"],["Trip","#8d5a2b"]];
-const COL=Object.fromEntries(CATS);
-const colOf=c=>COL[c]||"#9aa3ae";
+const DEFAULT_CATS=[["Essential","#0a5cff"],["Car","#e6261f"],["Mis","#7d8590"],["Luxury","#c2187a"],["Future","#00a05a"],["Learning","#d99a00"],["Office Trip","#6b4eff"],["Reimbursement","#0098a8"],["SIP","#2e7d32"],["Startup","#ff6a00"],["Trip","#8d5a2b"]].map(([n,c])=>({n,c}));
+const PALETTE=["#0a5cff","#e6261f","#00a05a","#d99a00","#6b4eff","#c2187a","#0098a8","#ff6a00","#8d5a2b","#2e7d32","#a05cff","#e05297","#3b8f8f","#7d8590"];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
@@ -231,14 +293,22 @@ const rs=n=>"₹"+(Math.round(n*100)/100).toLocaleString("en-IN",{maximumFractio
 const today=()=>ymd(new Date());
 const weekStart=s=>{const d=pd(s);return addD(s,-((d.getDay()+6)%7))};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+let tt;
+function toast(msg,undo){
+  const t=$("#toast");$("#tMsg").textContent=msg;const u=$("#tUndo");u.hidden=!undo;
+  u.onclick=()=>{undo&&undo();t.style.display="none"};
+  t.style.display="flex";clearTimeout(tt);tt=setTimeout(()=>t.style.display="none",undo?6000:3000);
+}
 
-/* ---------- sync: phone copy + outbox, Google Sheet via the connector ---------- */
-const LSK={cfg:"sl.cfg",base:"sl.base",out:"sl.outbox"};
+/* ---------- storage + sync: phone copy + outbox, Google Sheet via the connector ---------- */
+const LSK={cfg:"sl.cfg",base:"sl.base",out:"sl.outbox",cats:"sl.cats"};
 const rd=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast("Phone storage is full")}};
 const clean=i=>i&&/^\d{4}-\d{2}-\d{2}$/.test(i.d)&&typeof i.a==="number"?{id:String(i.id),d:i.d,c:String(i.c||"Mis"),t:String(i.t||""),a:i.a,ts:Number(i.ts)||0}:null;
+const cleanCats=l=>Array.isArray(l)?l.filter(c=>c&&c.n).map(c=>({n:String(c.n).slice(0,40),c:/^#[0-9a-f]{6}$/i.test(c.c)?c.c:"#7d8590"})):null;
 let cfg=rd(LSK.cfg,null),base=(rd(LSK.base,[])||[]).map(clean).filter(Boolean),outbox=rd(LSK.out,[])||[];
-let items=[],ready=true,busy=false,authBad=false,lastSync=0;
+let cats=cleanCats(rd(LSK.cats,null))||DEFAULT_CATS.map(c=>({...c}));
+let items=[],busy=false,authBad=false,lastSync=0,legacy=false;
 function view(){
   const m=new Map(base.map(i=>[i.id,i]));
   for(const o of outbox){
@@ -246,16 +316,17 @@ function view(){
     else if(o.fn==="addMany")for(const i of o.args[0])m.set(i.id,i);
     else if(o.fn==="update"){if(m.has(o.args[0].id))m.set(o.args[0].id,o.args[0])}
     else if(o.fn==="remove")m.delete(o.args[0]);
+    else if(o.fn==="renameCat")for(const[k,i]of m)if(i.c===o.args[0])m.set(k,{...i,c:o.args[1]});
   }
   return[...m.values()];
 }
 function setSync(t,warn){const e=$("#sync");e.textContent=t;e.className=warn?"warn":""}
 function status(){
   const n=outbox.length;
-  if(!cfg)return setSync(n?`${n} change${n>1?"s":""} saved on this phone — connect your Google Sheet to sync`:"Not connected to your Google Sheet yet — open Settings",true);
-  if(authBad)return setSync("The sheet refused the key — check Settings",true);
+  if(!cfg)return setSync(n?`${n} change${n>1?"s":""} saved on this phone — connect your Google Sheet in Settings`:"Not connected to your Google Sheet yet — open Settings",true);
+  if(authBad)return setSync("The sheet refused the key — check Settings → Google Sheet",true);
   if(busy)return setSync("Syncing with your sheet…");
-  if(n)return setSync(`${n} change${n>1?"s":""} waiting to sync${navigator.onLine?"":" (offline)"}`,!navigator.onLine?false:true);
+  if(n)return setSync(`${n} change${n>1?"s":""} waiting to sync${navigator.onLine?"":" (offline)"}`,navigator.onLine);
   setSync(lastSync?"Synced with your Google Sheet":"Saved on this phone");
 }
 async function api(fn,...args){
@@ -266,78 +337,144 @@ async function api(fn,...args){
   catch(e){throw{net:true,msg:"No connection"}}
   finally{clearTimeout(tm)}
   let j;try{j=await r.json()}catch(e){throw{net:false,msg:"The connector link didn't answer like the Spend log connector — check Settings"}}
-  if(!j.ok)throw{net:false,auth:/key/i.test(j.error||""),msg:j.error||"Error"};
+  if(!j.ok)throw{net:false,auth:/key/i.test(j.error||""),unknown:/unknown action/i.test(j.error||""),msg:j.error||"Error"};
   return j.data;
 }
-function setBase(l){base=(l||[]).map(clean).filter(Boolean);wr(LSK.base,base);lastSync=Date.now()}
+const catsPending=()=>outbox.some(o=>o.fn==="setCats");
+function setBase(d){
+  if(Array.isArray(d)){legacy=true;base=d.map(clean).filter(Boolean)}   // older connector: spends only
+  else if(d&&Array.isArray(d.items)){
+    legacy=false;base=d.items.map(clean).filter(Boolean);
+    const sc=cleanCats(d.cats);
+    if(sc&&sc.length&&!catsPending()){cats=sc;wr(LSK.cats,cats);renderCats()}
+    else if(!sc&&!catsPending())queueCats();                         // first time on the new connector: save the phone's list
+  }else return;
+  wr(LSK.base,base);lastSync=Date.now();$("#legacyNote").hidden=!legacy;
+}
 async function flush(pull){
   if(busy||!cfg||!navigator.onLine){status();return}
-  busy=true;status();
+  busy=true;status();let stalled=false;
   try{
     let sent=false;
     while(outbox.length){
       const o=outbox[0];
       try{setBase(await api(o.fn,...o.args));sent=true;authBad=false}
       catch(e){
-        if(e.net)break;
+        if(e.net){stalled=true;break}
         if(e.auth){authBad=true;break}
-        toast("A change couldn't be saved: "+e.msg);  // bad data: drop it so the queue keeps moving
+        if(e.unknown){                                                // older connector can't do this
+          legacy=true;$("#legacyNote").hidden=false;
+          if(o.fn==="renameCat"){const[f,t]=o.args;outbox.splice(1,0,...base.filter(i=>i.c===f).map(i=>({fn:"update",args:[{...i,c:t}]})))}
+        }else toast("A change couldn't be saved: "+e.msg);
       }
       outbox.shift();wr(LSK.out,outbox);
     }
     if(!sent&&pull&&!outbox.length&&!authBad){setBase(await api("list"));authBad=false}
-  }catch(e){if(e.auth)authBad=true;else if(!e.net)toast(e.msg)}
+  }catch(e){if(e.auth)authBad=true;else if(e.net)stalled=true;else toast(e.msg)}
   busy=false;items=view();render();status();
-  if(outbox.length&&!authBad&&navigator.onLine)setTimeout(()=>flush(),15000);
+  if(outbox.length&&!authBad&&navigator.onLine)setTimeout(()=>flush(),stalled?15000:0);
 }
 function queue(fn,...args){outbox.push({fn,args});wr(LSK.out,outbox);items=view();render();flush()}
+function queueCats(){
+  if(legacy)return;                                                   // older connector keeps categories on the phone
+  outbox=outbox.filter((o,i)=>o.fn!=="setCats"||(busy&&i===0));       // only the latest list needs sending
+  queue("setCats",cats.map(c=>({...c})));
+}
 addEventListener("online",()=>flush(true));
 addEventListener("offline",status);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")flush(true)});
-const all=()=>items;
+
+/* ---------- categories ---------- */
+const colOf=n=>(cats.find(c=>c.n===n)||{}).c||"#9aa3ae";
+let cat=cats[0]?.n||"";
+function renderCats(){
+  if(!cats.some(c=>c.n===cat))cat=cats[0]?.n||"";
+  $("#chips").innerHTML=cats.map(c=>`<label class="chip" style="--c:${c.c}"><input type="radio" name="cat" value="${esc(c.n)}" ${c.n===cat?"checked":""}><span>${esc(c.n)}</span></label>`).join("")||`<span class="note">No categories — add one in Settings.</span>`;
+  const used=new Set(items.map(i=>i.c));
+  const qv=$("#qCat").value;
+  $("#qCat").innerHTML=`<option value="">All</option>`+[...new Set([...cats.map(c=>c.n),...used])].map(n=>`<option>${esc(n)}</option>`).join("");
+  $("#qCat").value=[...$("#qCat").options].some(o=>o.value===qv)?qv:"";
+  const cnt={};for(const i of items)cnt[i.c]=(cnt[i.c]||0)+1;
+  const typing=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#catList")&&document.activeElement.type==="text";
+  if(!typing)$("#catList").innerHTML=cats.map((c,i)=>`<div class="crow" data-i="${i}">
+    <input type="color" value="${c.c}" data-k="color" aria-label="Colour of ${esc(c.n)}">
+    <div class="cname"><input type="text" value="${esc(c.n)}" maxlength="40" data-k="name" aria-label="Name of ${esc(c.n)}"><small>${cnt[c.n]?`${cnt[c.n]} spend${cnt[c.n]>1?"s":""}`:"Not used yet"}</small></div>
+    <div class="cbtn"><button type="button" data-k="up" aria-label="Move ${esc(c.n)} up" ${i?"":"disabled"}>↑</button><button type="button" data-k="dn" aria-label="Move ${esc(c.n)} down" ${i<cats.length-1?"":"disabled"}>↓</button><button type="button" class="rm" data-k="rm" aria-label="Remove ${esc(c.n)}" title="Remove">✕</button></div>
+  </div>`).join("");
+  const orph=[...used].filter(n=>!cats.some(c=>c.n===n)).sort();
+  $("#orphans").innerHTML=orph.length?`<p class="note">Used in past spends but not in your list:</p><div class="chips">${orph.map(n=>`<button type="button" class="orph" data-add="${esc(n)}">+ ${esc(n)}</button>`).join("")}</div>`:"";
+  $("#newColor").value=PALETTE.find(p=>!cats.some(c=>c.c.toLowerCase()===p))||PALETTE[cats.length%PALETTE.length];
+}
+function saveCats(){wr(LSK.cats,cats);renderCats();render();queueCats()}
+$("#chips").addEventListener("change",e=>{cat=e.target.value;suggest()});
+$("#catList").addEventListener("change",e=>{
+  const row=e.target.closest(".crow");if(!row)return;const i=+row.dataset.i,c=cats[i],k=e.target.dataset.k;
+  if(k==="color"){c.c=e.target.value;saveCats();return}
+  if(k==="name"){
+    const nn=e.target.value.trim().slice(0,40),old=c.n;
+    if(!nn||nn===old){e.target.value=old;return}
+    if(cats.some((x,j)=>j!==i&&x.n.toLowerCase()===nn.toLowerCase())){toast(`"${nn}" already exists`);e.target.value=old;return}
+    const n=items.filter(x=>x.c===old).length;
+    c.n=nn;if(cat===old)cat=nn;
+    if(n&&confirm(`Also rename "${old}" to "${nn}" in your ${n} past spend${n>1?"s":""}?`)){outbox.push({fn:"renameCat",args:[old,nn]});wr(LSK.out,outbox);items=view()}
+    saveCats();flush();toast(`Renamed to ${nn}`);
+  }
+});
+$("#catList").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const i=+b.closest(".crow").dataset.i,k=b.dataset.k;
+  if(k==="up"&&i>0){[cats[i-1],cats[i]]=[cats[i],cats[i-1]];saveCats();$(`.crow[data-i="${i-1}"] [data-k=up]`)?.focus()}
+  if(k==="dn"&&i<cats.length-1){[cats[i+1],cats[i]]=[cats[i],cats[i+1]];saveCats();$(`.crow[data-i="${i+1}"] [data-k=dn]`)?.focus()}
+  if(k==="rm"){const c=cats[i];cats.splice(i,1);saveCats();toast(`Removed ${c.n}`,()=>{cats.splice(Math.min(i,cats.length),0,c);saveCats()})}
+});
+$("#addCat").addEventListener("submit",e=>{
+  e.preventDefault();const n=$("#newName").value.trim().slice(0,40);if(!n)return;
+  if(cats.some(c=>c.n.toLowerCase()===n.toLowerCase())){toast(`"${n}" already exists`);return}
+  cats.push({n,c:$("#newColor").value});$("#newName").value="";saveCats();toast(`Added ${n}`);
+});
+$("#orphans").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const n=b.dataset.add;
+  cats.push({n,c:$("#newColor").value});saveCats();toast(`Added ${n}`)});
 
 /* ---------- entry form ---------- */
-let editId=null,cat="Essential";
-$("#chips").innerHTML=CATS.map(([c,h],i)=>`<label class="chip" style="--c:${h}"><input type="radio" name="cat" value="${esc(c)}" ${i?"":"checked"}><span>${esc(c)}</span></label>`).join("");
-$("#qCat").innerHTML+=CATS.map(([c])=>`<option>${esc(c)}</option>`).join("");
-$("#chips").addEventListener("change",e=>{cat=e.target.value;suggest()});
+let editId=null;
 $("#fDate").value=today();
 $("#dToday").onclick=()=>{$("#fDate").value=today()};
 $("#dPrev").onclick=()=>{$("#fDate").value=addD($("#fDate").value||today(),-1)};
-function setCat(c){cat=c;const r=[...document.querySelectorAll("#chips input")].find(x=>x.value===c);if(r)r.checked=true;else document.querySelectorAll("#chips input").forEach(x=>x.checked=false)}
+function setCat(c){cat=c;document.querySelectorAll("#chips input").forEach(x=>x.checked=x.value===c)}
 function suggest(){
   const seen=new Map();
-  for(const i of all().filter(i=>i.c===cat).sort((a,b)=>b.ts-a.ts)){const k=i.t.trim();if(k&&!seen.has(k.toLowerCase()))seen.set(k.toLowerCase(),k);if(seen.size>=40)break}
+  for(const i of items.filter(i=>i.c===cat).sort((a,b)=>b.ts-a.ts)){const k=i.t.trim();if(k&&!seen.has(k.toLowerCase()))seen.set(k.toLowerCase(),k);if(seen.size>=40)break}
   $("#sugg").innerHTML=[...seen.values()].map(t=>`<option value="${esc(t)}">`).join("");
 }
 function resetForm(){editId=null;$("#fDesc").value="";$("#fAmt").value="";$("#editing").style.display="none";$("#fCancel").hidden=true;$("#fSave").textContent="Log it";render()}
 $("#fCancel").onclick=resetForm;
 $("#form").addEventListener("submit",e=>{
-  e.preventDefault();if(!ready)return;
+  e.preventDefault();
   const t=$("#fDesc").value.trim(),a=parseFloat($("#fAmt").value),d=$("#fDate").value;
+  if(!cat){toast("Add a category first (Settings → Categories)");return}
   if(!t||!(a>0)||!d){toast("Fill in what for, amount and day");return}
   if(editId){
     const old=items.find(x=>x.id===editId);
-    if(old){const n={...old,d,c:cat,t,a};queue("update",n);toast("Entry updated")}
+    if(old){queue("update",{...old,d,c:cat,t,a});toast("Entry updated")}
     resetForm();
   }else{
     const it={id:uid(),d,c:cat,t,a,ts:Date.now()};queue("add",it);
-    toast(`Logged ${rs(a)} · ${cat}`,()=>{queue("remove",it.id)});
-    $("#fDesc").value="";$("#fAmt").value="";$("#fDesc").focus();render();
+    toast(`Logged ${rs(a)} · ${cat}`,()=>queue("remove",it.id));
+    $("#fDesc").value="";$("#fAmt").value="";$("#fDesc").focus();
   }
 });
 function startEdit(id){
   const i=items.find(x=>x.id===id);if(!i)return;
-  editId=id;setCat(i.c);$("#fDesc").value=i.t;$("#fAmt").value=i.a;$("#fDate").value=i.d;
+  editId=id;
+  if(!cats.some(c=>c.n===i.c)){toast(`"${i.c}" isn't in your list — pick a category`);document.querySelectorAll("#chips input").forEach(x=>x.checked=false);cat=""}else setCat(i.c);
+  $("#fDesc").value=i.t;$("#fAmt").value=i.a;$("#fDate").value=i.d;
   const ed=$("#editing");ed.style.display="block";ed.textContent=`Editing: ${i.t} · ${rs(i.a)} on ${fmtDay(i.d)}`;
   $("#fCancel").hidden=false;$("#fSave").textContent="Save changes";
   $("#form").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
   render();
 }
 
-/* ---------- range ---------- */
+/* ---------- date ranges ---------- */
 const PRESETS=[["today","Today"],["week","This week"],["lweek","Last week"],["month","This month"],["lmonth","Last month"],["all","All"]];
-let preset="month";
 function presetRange(p){
   const t=today(),d=pd(t);
   if(p==="today")return[t,t];
@@ -347,43 +484,47 @@ function presetRange(p){
   if(p==="lmonth")return[ymd(new Date(d.getFullYear(),d.getMonth()-1,1)),ymd(new Date(d.getFullYear(),d.getMonth(),0))];
   const ds=items.map(i=>i.d).sort();return[ds[0]||t,ds[ds.length-1]||t];
 }
-$("#ranges").innerHTML=PRESETS.map(([k,l])=>`<button type="button" data-p="${k}">${l}</button>`).join("");
-function applyPreset(p){preset=p;const[f,t]=presetRange(p);$("#rFrom").value=f;$("#rTo").value=t;render()}
-$("#ranges").onclick=e=>{const b=e.target.closest("button");if(b)applyPreset(b.dataset.p)};
-$("#rFrom").onchange=$("#rTo").onchange=()=>{preset="custom";render()};
+function rangeCtl(box,from,to,initial,onChange){
+  const st={p:initial};
+  $(box).innerHTML=PRESETS.map(([k,l])=>`<button type="button" data-p="${k}">${l}</button>`).join("");
+  const mark=()=>document.querySelectorAll(box+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===st.p));
+  st.apply=p=>{st.p=p;const[f,t]=presetRange(p);$(from).value=f;$(to).value=t;mark();onChange()};
+  st.refresh=()=>{if(st.p==="all"){const[f,t]=presetRange("all");$(from).value=f;$(to).value=t}mark()};
+  st.get=()=>{let f=$(from).value,t=$(to).value;if(f&&t&&f>t)[f,t]=[t,f];return items.filter(i=>(!f||i.d>=f)&&(!t||i.d<=t)).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.ts-b.ts)};
+  $(box).onclick=e=>{const b=e.target.closest("button");if(b)st.apply(b.dataset.p)};
+  $(from).onchange=$(to).onchange=()=>{st.p="custom";mark();onChange()};
+  return st;
+}
+const main=rangeCtl("#ranges","#rFrom","#rTo","month",()=>render());
+const xr=rangeCtl("#xRanges","#xFrom","#xTo","week",()=>renderExport());
 $("#q").oninput=$("#qCat").onchange=()=>renderList();
-function inRange(){let f=$("#rFrom").value,t=$("#rTo").value;if(f&&t&&f>t)[f,t]=[t,f];return items.filter(i=>(!f||i.d>=f)&&(!t||i.d<=t)).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.ts-b.ts)}
 
 /* ---------- render ---------- */
 let shown=200;
 function render(){
-  if(preset==="all"){const[f,t]=presetRange("all");$("#rFrom").value=f;$("#rTo").value=t}
-  document.querySelectorAll("#ranges button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===preset));
-  $("#fSave").disabled=!ready;
+  main.refresh();
   const t=today(),ws=weekStart(t),mo=t.slice(0,7);
   const sum=a=>a.reduce((s,i)=>s+i.a,0);
   $("#kToday").textContent=rs(sum(items.filter(i=>i.d===t)));
   $("#kWeek").textContent=rs(sum(items.filter(i=>i.d>=ws&&i.d<=addD(ws,6))));
   $("#kMonth").textContent=rs(sum(items.filter(i=>i.d.startsWith(mo))));
   $("#kMonthL").textContent=MON[pd(t).getMonth()]+" so far";
-  const r=inRange(),tot=sum(r),by={};
+  const r=main.get(),tot=sum(r),by={};
   for(const i of r)by[i.c]=(by[i.c]||0)+i.a;
-  const cats=[...CATS.map(c=>c[0]),...Object.keys(by).filter(c=>!COL[c])].filter(c=>by[c]).sort((a,b)=>by[b]-by[a]);
-  const max=Math.max(1,...cats.map(c=>by[c]));
-  $("#bars").innerHTML=cats.length?cats.map(c=>`<div class="bar" style="--c:${colOf(c)}"><span>${esc(c)}</span><div class="t"><i style="width:${Math.max(3,by[c]/max*100)}%"></i></div><b>${rs(by[c])}</b></div>`).join(""):`<div class="empty">No spends in this range yet.</div>`;
-  $("#rail").innerHTML=cats.map(c=>`<i style="background:${colOf(c)};width:${by[c]/(tot||1)*100}%"></i>`).join("");
-  const f=$("#rFrom").value,to=$("#rTo").value;
+  const names=Object.keys(by).sort((a,b)=>by[b]-by[a]);
+  const max=Math.max(1,...names.map(c=>by[c]));
+  $("#bars").innerHTML=names.length?names.map(c=>`<div class="bar" style="--c:${colOf(c)}"><span>${esc(c)}</span><div class="t"><i style="width:${Math.max(3,by[c]/max*100)}%"></i></div><b>${rs(by[c])}</b></div>`).join(""):`<div class="empty">No spends in this range yet.</div>`;
+  $("#rail").innerHTML=names.map(c=>`<i style="background:${colOf(c)};width:${by[c]/(tot||1)*100}%"></i>`).join("");
   $("#tLabel").textContent=`Total · ${r.length} ${r.length===1?"entry":"entries"}`;
   $("#tSum").textContent=rs(tot);
-  $("#xRange").textContent=f&&to?`${dmy(f<to?f:to)} to ${dmy(f<to?to:f)}`:"all dates";
-  $("#xCount").textContent=`${r.length} ${r.length===1?"entry":"entries"}, ${rs(tot)}`;
   renderList(r);suggest();
+  if(!$("#settings").hidden){renderExport();renderCats()}
 }
 function renderList(r){
-  r=r||inRange();
+  r=r||main.get();
   const q=$("#q").value.trim().toLowerCase(),qc=$("#qCat").value;
   let l=r.filter(i=>(!qc||i.c===qc)&&(!q||i.t.toLowerCase().includes(q)||i.c.toLowerCase().includes(q))).reverse();
-  if(!l.length){$("#list").innerHTML=`<div class="empty">${ready?"Nothing here. Log a spend above, or import your old Excel sheet below.":""}</div>`;return}
+  if(!l.length){$("#list").innerHTML=`<div class="empty">Nothing here. Log a spend above, or import your old Excel sheet in Settings.</div>`;return}
   const more=l.length>shown;l=l.slice(0,shown);
   const days=[];for(const i of l){const g=days[days.length-1];if(g&&g.d===i.d)g.i.push(i);else days.push({d:i.d,i:[i]})}
   $("#list").innerHTML=days.map(g=>`<div class="day"><h3><span>${fmtDay(g.d)}</span><span>${rs(g.i.reduce((s,i)=>s+i.a,0))}</span></h3>${g.i.map(i=>`<div class="ent${i.id===editId?" sel":""}" style="--c:${colOf(i.c)}"><span class="dot"></span><div><span class="d">${esc(i.t)}</span><small>${esc(i.c)}</small></div><span class="amt">${rs(i.a)}</span><span class="btns"><button type="button" data-e="${esc(i.id)}">Edit</button><button type="button" data-x="${esc(i.id)}" aria-label="Delete ${esc(i.t)}">Delete</button></span></div>`).join("")}</div>`).join("")+(more?`<div class="actions"><button type="button" id="more">Show more</button></div>`:"");
@@ -391,27 +532,53 @@ function renderList(r){
 $("#list").onclick=e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.id==="more"){shown+=300;renderList();return}
-  if(!ready)return;
   if(b.dataset.e)startEdit(b.dataset.e);
   if(b.dataset.x){const i=items.find(x=>x.id===b.dataset.x);if(!i)return;if(editId===i.id)resetForm();
-    queue("remove",i.id);
-    toast(`Deleted ${i.t} · ${rs(i.a)}`,()=>{queue("add",i)})}
+    queue("remove",i.id);toast(`Deleted ${i.t} · ${rs(i.a)}`,()=>queue("add",i))}
 };
 
-/* ---------- toast ---------- */
-let tt;
-function toast(msg,undo){
-  const t=$("#toast");$("#tMsg").textContent=msg;const u=$("#tUndo");u.hidden=!undo;
-  u.onclick=()=>{undo&&undo();t.style.display="none"};
-  t.style.display="flex";clearTimeout(tt);tt=setTimeout(()=>t.style.display="none",undo?6000:3000);
+/* ---------- settings screen (Back button closes it) ---------- */
+const scr=$("#settings");
+function showSettings(){
+  const open=location.hash==="#settings";
+  if(open===!scr.hidden)return;
+  scr.hidden=!open;document.body.classList.toggle("lock",open);
+  if(open){$("#sUrl").value=cfg?.url||"";$("#sKey").value=cfg?.key||"";$("#sMsg").textContent="";xr.refresh();renderExport();renderCats();scr.scrollTop=0;$("#back").focus()}
+  else $("#gear").focus();
 }
+function openSettings(sec){if(location.hash!=="#settings")location.hash="settings";else showSettings();if(sec)setTimeout(()=>goSec(sec),30)}
+function closeSettings(){if(location.hash==="#settings")history.back();setTimeout(()=>{if(location.hash==="#settings"){history.replaceState(null,"",location.pathname+location.search);showSettings()}},150)}
+function goSec(id){const el=document.getElementById(id);if(el)scr.scrollTo({top:el.offsetTop-$(".shead").offsetHeight-8,behavior:"auto"})}
+addEventListener("hashchange",showSettings);
+$("#gear").onclick=()=>openSettings();
+$("#editCats").onclick=()=>openSettings("s-cats");
+$("#back").onclick=closeSettings;
+$("#stabs").onclick=e=>{const b=e.target.closest("[data-go]");if(b)goSec(b.dataset.go)};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!scr.hidden)closeSettings()});
+
+$("#sForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const url=$("#sUrl").value.trim(),key=$("#sKey").value.trim(),msg=$("#sMsg");
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)){msg.textContent="The link should look like https://script.google.com/macros/s/…/exec";return}
+  if(key.length<20){msg.textContent="Paste the full key from the Apps Script Execution log";return}
+  const old=cfg;cfg={url,key};msg.textContent="Testing the connection…";
+  try{setBase(await api("list"));authBad=false;wr(LSK.cfg,cfg);msg.textContent="";toast(`Connected — ${base.length} entries in your sheet`);flush(true);closeSettings()}
+  catch(err){cfg=old;msg.textContent=err.net?"Couldn't reach Google — are you online?":err.msg}
+});
+$("#sOff").onclick=()=>{
+  if(outbox.length&&!confirm(`${outbox.length} change(s) haven't reached your sheet yet. Disconnect anyway? They stay on this phone.`))return;
+  cfg=null;localStorage.removeItem(LSK.cfg);$("#sUrl").value="";$("#sKey").value="";status();toast("Disconnected");
+};
 
 /* ---------- export ---------- */
+function renderExport(){
+  xr.refresh();const r=xr.get();
+  $("#xCount").textContent=`${r.length} ${r.length===1?"entry":"entries"}, ${rs(r.reduce((s,i)=>s+i.a,0))}`;
+}
 function rows(){
-  const r=inRange(),wide=document.querySelector("input[name=lay]:checked").value==="wide";
+  const r=xr.get(),wide=document.querySelector("input[name=lay]:checked").value==="wide";
   let n=Math.max(1,parseInt($("#xStart").value)||1);
-  const extra=[...new Set(r.map(i=>i.c).filter(c=>!COL[c]))];
-  const cols=[...CATS.map(c=>c[0]),...extra];
+  const cols=[...new Set([...cats.map(c=>c.n),...r.map(i=>i.c)])];
   const head=wide?["Sl. No","Day","Description",...cols]:["Sl. No","Day","Category","Description","Amount"];
   const body=r.map(i=>wide?[n++,i.d,i.t,...cols.map(c=>c===i.c?i.a:"")]:[n++,i.d,i.c,i.t,i.a]);
   return{head,body,r};
@@ -431,18 +598,41 @@ $("#xTab").onclick=()=>{
   const{head,body,r}=rows();if(!body.length){toast("No entries in this range");return}
   const b=$("#xTab");b.disabled=true;b.textContent="Making tab…";
   api("exportTab",`Export ${dmy(r[0].d)} to ${dmy(r[r.length-1].d)}`,head,body,1)
-    .then(url=>{$("#xNote").innerHTML=`Export tab created. <a href="${esc(url)}" target="_blank" rel="noopener">Open it in Sheets</a>`;toast("Export tab created")})
+    .then(url=>{if(/^https:\/\/docs\.google\.com\//.test(url))$("#xNote").innerHTML=`Export tab created. <a href="${esc(url)}" target="_blank" rel="noopener">Open it in Sheets</a>`;toast("Export tab created")})
     .catch(e=>toast(e.net?"You're offline — making a tab needs internet":"Couldn't create the tab — "+e.msg))
     .finally(()=>{b.disabled=false;b.textContent="Make export tab"});
 };
-
-/* ---------- import (SheetJS, loaded on demand) ---------- */
-let xp,wb=null,parsed=[];
+let xp;
 function X(){return xp||(xp=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=()=>ok(window.XLSX);s.onerror=()=>{xp=null;no(new Error("load"))};document.head.appendChild(s)}))}
+async function xlsxFile(){
+  const{head,body,r}=rows();if(!body.length){toast("No entries in this range");return null}
+  let XLSX;try{XLSX=await X()}catch(e){toast("Couldn't load the Excel tools — go online once and try again");return null}
+  const serial=s=>{const[y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d)/864e5+25569};
+  const ws=XLSX.utils.aoa_to_sheet([head,...body.map(row=>row.map((v,j)=>j===1?serial(v):v))]);
+  for(let k=1;k<=body.length;k++){const c=ws[XLSX.utils.encode_cell({r:k,c:1})];if(c){c.t="n";c.z="dd-mm-yyyy"}}
+  ws["!cols"]=head.map((h,j)=>({wch:j===0?7:j===1?12:(h==="Description"?28:14)}));
+  const by={};for(const i of r)by[i.c]=(by[i.c]||0)+i.a;
+  const sm=XLSX.utils.aoa_to_sheet([["Category","Total"],...Object.entries(by).sort((a,b)=>b[1]-a[1]),["Total",r.reduce((s,i)=>s+i.a,0)]]);
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Spends");XLSX.utils.book_append_sheet(wb,sm,"Summary");
+  const name=`spends_${dmy(r[0].d)}_to_${dmy(r[r.length-1].d)}.xlsx`;
+  return new File([XLSX.write(wb,{type:"array",bookType:"xlsx"})],name,{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+$("#xDl").onclick=async()=>{
+  const f=await xlsxFile();if(!f)return;
+  const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast("Saved to Downloads");
+};
+$("#xShare").onclick=async()=>{
+  const f=await xlsxFile();if(!f)return;
+  try{await navigator.share({files:[f],title:f.name})}catch(e){if(e&&e.name!=="AbortError")toast("Sharing didn't work — use Download instead")}
+};
+try{$("#xShare").hidden=!(navigator.canShare&&navigator.canShare({files:[new File(["x"],"t.xlsx",{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})]}))}catch(e){$("#xShare").hidden=true}
+
+/* ---------- import ---------- */
+let wbk=null,parsed=[];
 const norm=s=>String(s??"").toLowerCase().replace(/[^a-z]/g,"");
-const CATN=Object.fromEntries(CATS.map(([c])=>[norm(c),c]));
-Object.assign(CATN,{misc:"Mis",miscellaneous:"Mis",others:"Mis",other:"Mis",reimb:"Reimbursement",reimbursements:"Reimbursement",sips:"SIP",trips:"Trip",travel:"Trip",officetrips:"Office Trip",essentials:"Essential",luxuries:"Luxury",cars:"Car"});
-const catOf=v=>CATN[norm(v)]||(String(v??"").trim()||"Mis");
+const ALIAS={misc:"Mis",miscellaneous:"Mis",others:"Mis",other:"Mis",reimb:"Reimbursement",reimbursements:"Reimbursement",sips:"SIP",trips:"Trip",travel:"Trip",officetrips:"Office Trip",essentials:"Essential",luxuries:"Luxury",cars:"Car"};
+const catMap=()=>{const m={};for(const[k,v]of Object.entries(ALIAS))if(cats.some(c=>c.n===v))m[k]=v;for(const c of cats)m[norm(c.n)]=c.n;return m};
 function num(v){if(typeof v==="number")return v;const n=parseFloat(String(v??"").replace(/[^0-9.\-]/g,""));return isFinite(n)?n:NaN}
 function dateOf(v,XLSX){
   if(typeof v==="number"&&v>20000&&v<80000){const o=XLSX.SSF.parse_date_code(v);return`${o.y}-${pad(o.m)}-${pad(o.d)}`}
@@ -458,6 +648,7 @@ function dateOf(v,XLSX){
   return`${y}-${pad(mo)}-${pad(d)}`;
 }
 function parseSheet(XLSX,ws){
+  const CATN=catMap(),catOf=v=>CATN[norm(v)]||(String(v??"").trim()||"Mis");
   const A=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:""});
   let best=-1,bs=0;
   for(let r=0;r<Math.min(A.length,30);r++){
@@ -492,75 +683,33 @@ function parseSheet(XLSX,ws){
   return{out,skipped,layout:cc>=0?"row per spend":"column per category"};
 }
 function preview(){
-  const res=parseSheet(window.XLSX,wb.Sheets[$("#iSheet").value]);
+  const res=parseSheet(window.XLSX,wbk.Sheets[$("#iSheet").value]);
   if(res.err){parsed=[];$("#iStat").textContent=res.err;$("#iTable").innerHTML="";$("#iGo").disabled=true;return}
   const key=i=>`${i.d}|${i.c}|${i.t.toLowerCase()}|${i.a}`;
   const have=new Set(items.map(key)),dup=$("#iDup").checked;
   parsed=res.out.filter(i=>!dup||!have.has(key(i)));
   const dups=res.out.length-parsed.length,ds=parsed.map(i=>i.d).sort();
-  $("#iStat").textContent=parsed.length?`${parsed.length} spends found (${res.layout}), ${dmy(ds[0])} to ${dmy(ds[ds.length-1])}, total ${rs(parsed.reduce((s,i)=>s+i.a,0))}.${dups?` ${dups} already logged will be skipped.`:""}${res.skipped?` ${res.skipped} rows without a date or amount ignored.`:""}`:`Nothing new to import.${dups?` All ${dups} rows are already logged.`:""}`;
+  const newCats=[...new Set(parsed.map(i=>i.c))].filter(n=>!cats.some(c=>c.n===n));
+  $("#iStat").textContent=parsed.length?`${parsed.length} spends found (${res.layout}), ${dmy(ds[0])} to ${dmy(ds[ds.length-1])}, total ${rs(parsed.reduce((s,i)=>s+i.a,0))}.${dups?` ${dups} already logged will be skipped.`:""}${res.skipped?` ${res.skipped} rows without a date or amount ignored.`:""}${newCats.length?` Categories not in your list: ${newCats.join(", ")} — add them under Categories after importing if you want to log with them.`:""}`:`Nothing new to import.${dups?` All ${dups} rows are already logged.`:""}`;
   $("#iTable").innerHTML=parsed.length?`<table><thead><tr><th>Day</th><th>Category</th><th>Description</th><th>Amount</th></tr></thead><tbody>${parsed.slice(0,8).map(i=>`<tr><td>${dmy(i.d)}</td><td>${esc(i.c)}</td><td>${esc(i.t)}</td><td class="n">${rs(i.a)}</td></tr>`).join("")}${parsed.length>8?`<tr><td colspan="4">…and ${parsed.length-8} more</td></tr>`:""}</tbody></table>`:"";
-  $("#iGo").disabled=!parsed.length||!ready;
+  $("#iGo").disabled=!parsed.length;
 }
 $("#iFile").onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
-  try{const XLSX=await X();wb=XLSX.read(await f.arrayBuffer(),{type:"array"})}catch(err){toast("Couldn't read that file");return}
-  $("#iSheet").innerHTML=wb.SheetNames.map(n=>`<option>${esc(n)}</option>`).join("");
+  try{const XLSX=await X();wbk=XLSX.read(await f.arrayBuffer(),{type:"array"})}catch(err){toast("Couldn't read that file");return}
+  $("#iSheet").innerHTML=wbk.SheetNames.map(n=>`<option>${esc(n)}</option>`).join("");
   $("#prev").style.display="block";preview();
 };
 $("#iSheet").onchange=$("#iDup").onchange=preview;
 $("#iCancel").onclick=()=>{$("#prev").style.display="none";$("#iFile").value="";parsed=[]};
-$("#iGo").onclick=async()=>{
-  if(!ready||!parsed.length)return;
-  const b=$("#iGo");b.disabled=true;b.textContent="Importing…";
+$("#iGo").onclick=()=>{
+  if(!parsed.length)return;
   const now=Date.now(),add=parsed.map((i,n)=>({id:uid()+n,ts:now+n,...i}));
-  for(let k=0;k<add.length;k+=300){outbox.push({fn:"addMany",args:[add.slice(k,k+300)]})}
-  wr(LSK.out,outbox);items=view();render();flush();
-  b.textContent="Import";toast(`Imported ${add.length} spends`);
-  $("#prev").style.display="none";$("#iFile").value="";parsed=[];applyPreset("all");
+  for(let k=0;k<add.length;k+=300)outbox.push({fn:"addMany",args:[add.slice(k,k+300)]});
+  wr(LSK.out,outbox);items=view();toast(`Imported ${add.length} spends`);
+  $("#prev").style.display="none";$("#iFile").value="";parsed=[];
+  main.apply("all");renderCats();flush();
 };
-
-/* ---------- .xlsx download / share ---------- */
-async function xlsxFile(){
-  const{head,body,r}=rows();if(!body.length){toast("No entries in this range");return null}
-  let XLSX;try{XLSX=await X()}catch(e){toast("Couldn't load the Excel tools — go online once and try again");return null}
-  const serial=s=>{const[y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d)/864e5+25569};
-  const ws=XLSX.utils.aoa_to_sheet([head,...body.map(row=>row.map((v,j)=>j===1?serial(v):v))]);
-  for(let k=1;k<=body.length;k++){const c=ws[XLSX.utils.encode_cell({r:k,c:1})];if(c){c.t="n";c.z="dd-mm-yyyy"}}
-  ws["!cols"]=head.map((h,j)=>({wch:j===0?7:j===1?12:(h==="Description"?28:14)}));
-  const by={};for(const i of r)by[i.c]=(by[i.c]||0)+i.a;
-  const sm=XLSX.utils.aoa_to_sheet([["Category","Total"],...Object.entries(by).sort((a,b)=>b[1]-a[1]),["Total",r.reduce((s,i)=>s+i.a,0)]]);
-  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Spends");XLSX.utils.book_append_sheet(wb,sm,"Summary");
-  const name=`spends_${dmy(r[0].d)}_to_${dmy(r[r.length-1].d)}.xlsx`;
-  return new File([XLSX.write(wb,{type:"array",bookType:"xlsx"})],name,{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
-}
-$("#xDl").onclick=async()=>{
-  const f=await xlsxFile();if(!f)return;
-  const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast("Saved to Downloads");
-};
-$("#xShare").onclick=async()=>{
-  const f=await xlsxFile();if(!f)return;
-  try{await navigator.share({files:[f],title:f.name})}catch(e){if(e&&e.name!=="AbortError")toast("Sharing didn't work — use Download instead")}
-};
-try{$("#xShare").hidden=!(navigator.canShare&&navigator.canShare({files:[new File(["x"],"t.xlsx",{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})]}))}catch(e){$("#xShare").hidden=true}
-
-/* ---------- settings ---------- */
-const panel=$("#settings");
-function openSettings(){$("#sUrl").value=cfg?.url||"";$("#sKey").value=cfg?.key||"";$("#sMsg").textContent="";panel.hidden=false;$("#sUrl").focus()}
-$("#gear").onclick=()=>panel.hidden?openSettings():(panel.hidden=true);
-$("#sClose").onclick=()=>{panel.hidden=true};
-$("#sForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const url=$("#sUrl").value.trim(),key=$("#sKey").value.trim(),msg=$("#sMsg");
-  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)){msg.textContent="The link should look like https://script.google.com/macros/s/…/exec";return}
-  if(key.length<20){msg.textContent="Paste the full key from the Apps Script Execution log";return}
-  const old=cfg;cfg={url,key};msg.textContent="Testing the connection…";
-  try{setBase(await api("list"));authBad=false;wr(LSK.cfg,cfg);msg.textContent="";panel.hidden=true;toast(`Connected — ${base.length} entries in your sheet`);flush(true)}
-  catch(err){cfg=old;msg.textContent=err.net?"Couldn't reach Google — are you online?":err.msg}
-});
-$("#sOff").onclick=()=>{if(outbox.length&&!confirmBox())return;cfg=null;localStorage.removeItem(LSK.cfg);panel.hidden=true;status()};
-function confirmBox(){return window.confirm(`${outbox.length} change(s) haven't reached your sheet yet. Disconnect anyway? They stay on this phone.`)}
 
 /* ---------- install ---------- */
 let deferred=null;
@@ -570,9 +719,12 @@ addEventListener("appinstalled",()=>{$("#install").hidden=true;toast("Installed 
 if("serviceWorker" in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 items=view();
-applyPreset("month");
+renderCats();
+main.apply("month");
+xr.apply("week");
 status();
-if(!cfg)openSettings();else flush(true);
+showSettings();
+if(!cfg)openSettings("s-sheet");else flush(true);
 }
 </script>
 </body>

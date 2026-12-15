@@ -31,10 +31,18 @@ The repository holds no data and no key, so public is fine.
 3. Tap **Install app** at the top, or **Chrome ⋮ → Install app**.
    Spend log now has its own icon in your app drawer and opens full screen.
 
+## Updating the connector (needed once for custom categories)
+The app works with the older connector, but your categories then stay on one phone only.
+To keep them in your Google Sheet (same list on any phone, renames applied to past spends in one go):
+1. **Extensions → Apps Script**, replace all of `Code.gs` with the latest **connector/Code.gs**, then **Save**.
+2. **Deploy → Manage deployments → ✏️ (edit) → Version: New version → Deploy.**
+   The /exec link and your key stay the same, so there's nothing to change in the app.
+
 ## Everyday use
 - **Log:** pick a category → what for → amount → **Log it**. It shows up in the **App Log** tab of your sheet within seconds.
 - **No internet?** Log anyway. The app shows "changes waiting to sync" and sends them when you're back online.
-- **Weekly:** pick *This week* → **Copy rows** (paste into your main sheet), **Share .xlsx** (WhatsApp, Gmail, Drive), **Download .xlsx**, or **Make export tab**.
+- **Categories:** tap **Edit categories** (or Settings → Categories) to add, rename, recolour, reorder or remove them.
+- **Weekly:** in **Settings → Export**, pick *This week* → **Copy rows** (paste into your main sheet), **Share .xlsx** (WhatsApp, Gmail, Drive), **Download .xlsx**, or **Make export tab**.
 - **Sheet layout:** in the App Log tab, column G (hidden) holds IDs the app needs for edits. Don't delete it. Sorting rows or typing new rows by hand is fine.
 
 ## If something goes wrong
